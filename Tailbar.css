@@ -1,0 +1,72 @@
+h1 {
+    color: red;
+
+    color: blue !important;  
+    /* !important → хамгийн өндөр priority өгнө
+       Өмнөх color: red; -ийг хүчээр дарна*/
+}
+.Hairtsag{
+    width: 200px;
+    height: 200px;
+    background-color: aqua;
+    margin: 50px;
+    /* margin → гадна зай (элементүүдийн хооронд)
+       Төрөл:
+       margin: 50px; (бүх тал)
+       margin: 10px 20px; (дээд доод, баруун зүүн)
+       margin-top, margin-bottom, margin-left, margin-right
+    */
+    padding: 50px;
+    /* padding → дотор зай (контент ба border хооронд)
+       Төрөл:
+       padding: 50px;
+       padding: 10px 20px;
+       padding-top, padding-left, padding-bottom, padding-right
+    */
+    border: 25px solid antiquewhite;
+    /* border → хүрээ
+       Бүтэц: border: width style color;
+       style төрөл:
+       solid
+       dashed
+       dotted
+       double
+       groove
+       ridge
+       inset
+       outset
+    */
+    outline: 25px solid black;
+    /* outline → border-ийн гадна хүрээ
+       border-оос ялгаа:
+       - element size-д нөлөөлөхгүй
+       - border-radius-д нөлөөлөхгүй
+       Төрөл: width style color (border-той адил)
+    */
+    opacity: 0.5;
+    /* opacity → тунгалаг байдал
+       0 = бүрэн алга
+       1 = бүрэн харагдана
+       0.1 - 0.9 = хагас тунгалаг
+    */
+    display: flex;
+    /* display → layout горим
+       Төрөл:
+       block
+       inline
+       inline-block
+       flex
+       grid
+       none
+    */
+    align-items: center;
+    /* align-items → flex container дотор
+       элементүүдийг босоо (cross axis) чиглэлд байрлуулна
+       Төрөл:
+       flex-start
+       flex-end
+       center
+       stretch (default)
+       baseline
+    */
+}

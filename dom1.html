@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бүртгэлийн хэсэг</title>
+    <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+    table, th, td {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 8px;
+    }
+    button {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+    <h2>Бүртгэлийн хэсэг</h2>
+    <input type="text" id="surname" placeholder="Овог">
+    <input type="text" id="name" placeholder="Нэр">
+    <input type="text" id="age" placeholder="Нас">
+    <button onclick="account()">Бүртгэх</button>
+    <h3>Жагсаалт</h3>
+    <table id="table">
+      <tr>
+        <th>№</th>
+        <th>Овог нэр</th>
+        <th>Нас</th>
+        <th>Үйлдэл</th>
+      </tr>
+    </table>
+
+<script>
+let count = 1;
+function account() {
+    let surname = document.getElementById("surname").value;
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+
+    if (surname === "" || name === "" || age === "") {
+        alert("Бүх талбарыг бөглөнө үү!");
+        return;
+    }
+
+    let table = document.getElementById("table");
+    let row = table.insertRow();
+    
+    let cell1 = row.insertCell(0);
+    let cell2 = row.insertCell(1);
+    let cell3 = row.insertCell(2);
+    let cell4 = row.insertCell(3);
+
+    cell1.innerHTML = count++;
+    cell2.innerHTML = surname + " " + name;
+    cell3.innerHTML = age;
+    cell4.innerHTML = '<button onclick="deleteRow(this)">Устгах</button>';
+
+    document.getElementById("surname").value = "";
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+}
+function deleteRow(button) {
+    let row = button.parentNode.parentNode;
+    row.parentNode.removeChild(row);
+    newNumber();
+}
+document.getElementById("surname").addEventListener("keydown", function(e) {
+if (e.key === "Enter") {
+    document.getElementById("name").focus();
+  }
+});
+
+document.getElementById("name").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    document.getElementById("age").focus();
+  }
+});
+
+document.getElementById("age").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    account();
+  }
+});
+function newNumber() {
+    let table = document.getElementById("table");
+    for (let i = 1; i < table.rows.length; i++) {
+        table.rows[i].cells[0].innerHTML = i;
+    }
+    count = table.rows.length;
+}
+</script>
+</body>
+</html>

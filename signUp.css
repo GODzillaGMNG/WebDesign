@@ -1,0 +1,105 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1a0033;
+}
+
+.container{
+    width: 900px;
+    height: 500px;
+    display: flex;
+    border: 2px solid #8a2be2;
+    background: black;
+    position: relative;
+    overflow: hidden;
+}
+
+/* LEFT SIDE */
+.left{
+    width: 50%;
+    background: linear-gradient(135deg, #6a00ff, #b300ff);
+    clip-path: polygon(0 0, 80% 0, 100% 100%, 0% 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: left;
+}
+
+.welcome-text h2{
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.welcome-text p{
+    font-size: 14px;
+}
+
+/* RIGHT SIDE */
+.right{
+    width: 50%;
+    padding: 60px;
+    color: white;
+}
+
+.right h1{
+    margin-bottom: 40px;
+}
+
+.input-box{
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-box input{
+    width: 100%;
+    padding: 10px 35px 10px 5px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid gray;
+    color: white;
+    outline: none;
+}
+
+.input-box i{
+    position: absolute;
+    right: 5px;
+    top: 10px;
+    color: white;
+}
+
+.btn{
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(to right, #6a00ff, #b300ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.btn:hover{
+    opacity: 0.8;
+}
+
+.login-text{
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.login-text a{
+    color: #b300ff;
+    text-decoration: none;
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<title>Шагай орхих Морин Уралдаан</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body { background:#eee; padding:20px; text-align:center; }
+
+.track {
+  position: relative;
+  height: 120px;
+  border-bottom: 2px dashed black;
+  margin-bottom: 30px;
+}
+
+.horse {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 70px;
+  transition: 0.5s;
+}
+
+.finish {
+  position: absolute;
+  right: 0;
+  width: 10px;
+  height: 100%;
+  background: repeating-linear-gradient(black, black 10px, white 10px, white 20px);
+}
+
+.dice-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dice-img { width: 60px; }
+
+.turn-box {
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Шагай орхих Морин Уралдаан</h2>
+
+<div class="turn-box" id="turnText">Тоглогч 1-ийн ээлж</div>
+
+<div class="track">
+  <img src="./zurag/horse.png" id="horse1" class="horse">
+  <div class="finish"></div>
+</div>
+
+<div class="track">
+  <img src="./zurag/horse.png" id="horse2" class="horse">
+  <div class="finish"></div>
+</div>
+
+<button class="btn btn-warning" onclick="roll()">Орхих</button>
+
+<div class="dice-container">
+  <img id="d1" class="dice-img" src="./zurag/Mori.png">
+  <img id="d2" class="dice-img" src="./zurag/Temee.png">
+  <img id="d3" class="dice-img" src="./zurag/Honi.png">
+  <img id="d4" class="dice-img" src="./zurag/Yamaa.png">
+</div>
+
+<div class="modal fade" id="winnerModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center">
+      <div class="modal-body">
+        <h3 id="winnerText"></h3>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="location.reload()">Дахин эхлэх</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+let pos1 = 0;
+let pos2 = 0;
+let currentPlayer = 1;
+
+let imgs = [
+  "./zurag/Mori.png",
+  "./zurag/Temee.png",
+  "./zurag/Honi.png",
+  "./zurag/Yamaa.png"
+];
+
+function throwOne(id) {
+  let r = Math.floor(Math.random()*4);  
+  document.getElementById(id).src = imgs[r];
+  return r;
+}
+
+function calculateMove(arr){
+  let horseCount = arr.filter(x => x === 0).length;
+
+  if(horseCount === 4) return 4;
+  return horseCount;
+}
+
+function roll(){
+
+  let results = [
+    throwOne("d1"),
+    throwOne("d2"),
+    throwOne("d3"),
+    throwOne("d4")
+  ];
+
+  let move = calculateMove(results);
+
+  if(currentPlayer === 1){
+    pos1 += move * 40;
+    document.getElementById("horse1").style.left = pos1 + "px";
+  } else {
+    pos2 += move * 40;
+    document.getElementById("horse2").style.left = pos2 + "px";
+  }
+
+  let finish = window.innerWidth - 150;
+
+  if(pos1 >= finish){
+    showWinner(1);
+    return;
+  }
+
+  if(pos2 >= finish){
+    showWinner(2);
+    return;
+  }
+
+  currentPlayer = currentPlayer === 1 ? 2 : 1;
+
+  document.getElementById("turnText").innerText =
+    "Тоглогч " + currentPlayer + "-ийн ээлж";
+}
+
+function showWinner(p){
+  document.getElementById("winnerText").innerText =
+    "🎉 Тоглогч " + p + " яллаа!";
+  new bootstrap.Modal(document.getElementById('winnerModal')).show();
+}
+</script>
+
+</body>
+</html>

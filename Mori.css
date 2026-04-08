@@ -1,0 +1,65 @@
+body {
+  font-family: sans-serif;
+  background: #eee;
+  padding: 20px;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border-bottom: 2px dashed #000;
+  margin-bottom: 40px;
+}
+
+.horse {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 80px;
+  transition: 0.5s;
+}
+
+.finish {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    black,
+    black 10px,
+    white 10px,
+    white 20px
+  );
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  background: orange;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: darkorange;
+}
+
+#result {
+  font-weight: bold;
+  margin-top: 10px;
+}
+.dice-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dice-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
